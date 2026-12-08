@@ -1,5 +1,5 @@
 // オフライン起動用。ファイルを更新したら VERSION を変え、index.html の APP_VERSION も同じ値にそろえる。
-const VERSION = 'v1.3.0';
+const VERSION = 'v1.4.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

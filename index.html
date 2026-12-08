@@ -321,9 +321,10 @@ td.r,th.r{text-align:right}
             <button class="btn sub" onclick="editProduct(null,'set')">＋ セット</button>
           </div>
         </div>
+        <p class="note" style="margin:8px 0 0;padding:8px 10px;background:#f3f4f7;border-radius:8px">💡 <b>似た商品は「複製」が便利です。</b>元にする商品の「編集」→ 左下の「複製」を押すと、同じ内容(価格・在庫・色・画像)が入った状態で登録できます。商品名や画像だけ変えて保存してください。</p>
         <div class="plist" id="plist"></div>
       </div>
-      <p class="note">・在庫が0になると「SOLD OUT」で押せなくなり、残り3個以下で黄色の「残りわずか」が付きます。<br>
+      <p class="note">      ・在庫が0になると「SOLD OUT」で押せなくなり、残り3個以下で黄色の「残りわずか」が付きます。<br>
       ・セットは在庫を持たず、中身の商品の在庫から自動で減ります。中身が1つでも足りなければSOLD OUTになります。</p>
     </div>
   </section>
@@ -683,7 +684,8 @@ function renderForm(){
   const singles = S.products.filter(x => x.type === 'single' && x.id !== F.id);
   const isSet = F.type === 'set';
   $('pform').innerHTML = `
-    <h2>${F.id?'商品を編集':(isSet?'セットを追加':'商品を追加')}</h2>
+    <h2>${F.id?'商品を編集':F.dupOf?'複製して追加':(isSet?'セットを追加':'商品を追加')}</h2>
+    ${F.dupOf?'<p class="note" style="margin:-6px 0 10px">元の商品と同じ内容が入っています。商品名や画像を変えて「保存」してください。</p>':''}
     <label class="f">商品名<input type="text" id="fName" value="${esc(F.name)}" placeholder="例：新刊 A5本"></label>
     <label class="f">${isSet?'セット価格':'販売価格'}(円)<input type="number" inputmode="numeric" min="0" id="fPrice" value="${F.price}"></label>
     ${isSet ? `<div class="note" style="margin-bottom:6px">セットの中身(数量を入れた商品が対象)</div>
@@ -702,10 +704,10 @@ function renderForm(){
     <div class="note">色</div>
     <div class="colors">${COLORS.map(c => `<button type="button" style="background:${c}" class="${c===F.color?'on':''}" onclick="pickColor('${c}')"></button>`).join('')}</div>
     <div class="row" style="justify-content:space-between">
-      <div>${F.id?'<button class="btn danger" onclick="deleteProduct()">削除</button>':''}</div>
+      <div class="row">${F.id?'<button class="btn danger" onclick="deleteProduct()">削除</button><button class="btn sub" onclick="dupProduct()">複製</button>':''}</div>
       <div class="row"><button class="btn sub" onclick="closeForm()">キャンセル</button><button class="btn" onclick="saveProduct()">保存</button></div>
     </div>`;
-  if(!F.id) setTimeout(()=>$('fName').focus(), 50);
+  if(!F.id) setTimeout(()=>{ $('fName').focus(); if(F && F.dupOf) $('fName').select(); }, 50);
 }
 function readForm(){
   F.name = $('fName').value; F.price = $('fPrice').value;
@@ -713,6 +715,13 @@ function readForm(){
   else F.stock = $('fStock').value;
 }
 function pickColor(c){ readForm(); F.color = c; renderForm(); }
+/* 編集中の内容をそのまま新しい商品として開く(元の商品は変更されない) */
+function dupProduct(){
+  readForm();
+  const src = F.id;
+  F = Object.assign({}, F, {id:null, dupOf:src, name:F.name + ' のコピー', items:(F.items||[]).map(it => ({...it}))});
+  renderForm();
+}
 /* 画像は長辺480pxのJPEGに縮めて保存(1枚あたり約30〜50KB) */
 function pickImage(input){
   const f = input.files[0]; input.value = '';
@@ -751,9 +760,15 @@ function saveProduct(){
   }
   const i = S.products.findIndex(p => p.id === rec.id);
   const before = i >= 0 ? S.products[i] : null;
-  if(i >= 0) S.products[i] = rec; else S.products.push(rec);
+  let at = S.products.length;
+  if(i >= 0) S.products[i] = rec;
+  else {
+    const src = F.dupOf ? S.products.findIndex(p => p.id === F.dupOf) : -1;
+    if(src >= 0) at = src + 1;   // 複製は元の商品のすぐ後ろに並べる
+    S.products.splice(at, 0, rec);
+  }
   if(!save()){  // 容量オーバーなら元に戻す
-    if(before) S.products[i] = before; else S.products.pop();
+    if(before) S.products[i] = before; else S.products.splice(at, 1);
     return;
   }
   closeForm(); renderAll(); toast('保存しました');
@@ -946,7 +961,7 @@ layout();
 renderAll();
 
 /* ---------- オフライン化 ---------- */
-const APP_VERSION = 'v1.3.0';   // sw.js の VERSION と同じ値にそろえる
+const APP_VERSION = 'v1.4.0';   // sw.js の VERSION と同じ値にそろえる
 if(location.protocol.startsWith('http') && 'serviceWorker' in navigator){
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg => {
