@@ -1,5 +1,5 @@
 // オフライン起動用。ファイルを更新したら VERSION を変えると各端末に新しい版が届きます。
-const VERSION = 'v1.1.0';
+const VERSION = 'v1.2.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
