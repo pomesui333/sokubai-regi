@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f2a44">
+<meta name="theme-color" content="#4a2e22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -52,23 +52,6 @@ nav button.on{color:var(--accent);font-weight:700;box-shadow:inset 0 3px 0 var(-
 #tab-reg.on{display:grid;grid-template-rows:minmax(0,1fr)}
 .reg-products{overflow:auto;padding:12px;min-width:0;min-height:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.pbtn{position:relative;min-height:104px;padding:8px 10px 8px 8px;text-align:left;background:var(--card);
-  border:2px solid var(--line);border-left:10px solid var(--pc,#888);display:flex;align-items:stretch;gap:10px}
-.pbtn .info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
-.pbtn:active:not(:disabled){background:#f6f7fa}
-.pbtn .nm{font-weight:700;font-size:1rem;line-height:1.3;word-break:break-all}
-.pbtn .pr{font-size:1.15rem;font-weight:700}
-.pbtn .st{font-size:.8rem;color:var(--sub)}
-.pbtn .incart{position:absolute;top:-8px;right:-6px;background:var(--accent);color:#fff;border-radius:999px;
-  min-width:28px;height:28px;padding:0 7px;display:flex;align-items:center;justify-content:center;font-weight:700}
-.pbtn .low{display:inline-block;background:var(--warn);color:#000;font-weight:700;font-size:.75rem;padding:1px 6px;border-radius:4px;margin-left:4px}
-.pbtn .settag{display:inline-block;background:var(--navy);color:#fff;font-size:.7rem;padding:1px 5px;border-radius:4px;margin-right:4px;vertical-align:2px}
-.pbtn:disabled{background:#e3e5ea;border-color:#ccc;border-left-color:#aaa;color:#999}
-.pbtn .so{display:none}
-.pbtn:disabled .so{display:block;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:1.3rem;color:#fff;background:rgba(80,84,96,.72);border-radius:8px;letter-spacing:.05em}
-.pbtn .im{flex:0 0 84px;min-height:96px;border-radius:6px;background:#f3f4f7 center top / cover no-repeat}
-.pbtn:disabled .im{opacity:.5}
 .empty{color:var(--sub);text-align:center;padding:40px 10px;line-height:1.8}
 
 /* カート列・会計列 */
@@ -247,6 +230,194 @@ td.r,th.r{text-align:right}
 .updbar.on{display:flex}
 .updbar span{flex:1}
 .updbar button{background:var(--navy);color:#fff;min-height:40px;padding:0 16px;font-weight:700}
+
+/* ===== 昭和レトロ(レトロマルシェ配色・チケット風) ベタ塗り＋ぼかしなしのずらし影 ===== */
+@font-face{font-family:"Dela Gothic One";src:url("fonts/DelaGothicOne-sub.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic Antique";font-weight:400 900;src:url("fonts/ZenKakuGothicAntique-Bold-sub.woff2") format("woff2");font-display:swap}
+:root{
+  --ink:#4a2e22; --navy:#4a2e22; --line:#4a2e22; --text:#4a2e22; --sub:#7c6050;
+  --bg:#d9c49c; --card:#f4e8cf; --paper:#f8efdc; --cream:#f4e8cf; --soft:#d3bf98;
+  --teal:#3a8a90; --teal-dk:#2b6a6f; --orange:#e8922c; --brown:#6b4a35;
+  --accent:#e8922c; --ok:#3a8a90; --warn:#f0b43c; --cashless:#6b4a35; --free:#b5603a;
+  --r:6px; --bd:2px solid var(--ink); --sh:3px 3px 0 var(--ink);
+  --disp:"Dela Gothic One","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  --body:"Zen Kaku Gothic Antique","Hiragino Sans","BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+body{font-family:var(--body);font-weight:700;line-height:1.5;background:var(--bg);font-synthesis:none}
+button,input,select{font-family:var(--body);font-weight:700}
+button{line-height:1.3}
+.num{font-variant-numeric:tabular-nums}
+.sumrow{margin:4px 0}
+.quick button{white-space:nowrap;padding:0 2px;font-size:.9rem}
+main{background:var(--bg)}
+
+/* ヘッダー(焦げ茶の帯) */
+header{background:var(--ink);color:var(--cream);position:relative;padding-bottom:17px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--teal);border-top:3px solid var(--orange)}
+header .ttl{font-family:var(--disp);font-weight:400;font-size:1.45rem;letter-spacing:.06em;color:var(--cream)}
+header .ttl small{font-family:var(--body);opacity:.9;font-size:.85rem;letter-spacing:.04em}
+header .stat{background:var(--cream);color:var(--ink);border:var(--bd);border-radius:4px;padding:3px 10px}
+header .stat span{opacity:1;color:var(--teal-dk)}
+header .stat b{font-family:var(--disp);font-weight:400}
+
+/* 下のタブ(単色の型抜きアイコン) */
+nav{background:var(--ink);border-top:4px solid var(--orange)}
+nav button{color:#c9b394;font-weight:700}
+nav button .ic{display:block;width:fit-content;margin:0 auto 2px;line-height:0}
+nav button .ic svg{width:26px;height:26px;fill:currentColor;display:block}
+nav button.on{color:var(--orange);box-shadow:inset 0 -4px 0 var(--orange)}
+
+/* ===== レジの商品：チケット ===== */
+.reg-products{padding:14px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 12px}
+.grid .empty{background:var(--card);border:var(--bd);border-radius:var(--r)}
+.pbtn{--stub:96px;position:relative;display:block;padding:0;background:none;border:none;border-radius:0;text-align:left;color:var(--ink);
+  filter:drop-shadow(3px 3px 0 var(--ink));min-width:0}
+.pbtn:active:not(:disabled){transform:translate(2px,2px);filter:drop-shadow(1px 1px 0 var(--ink))}
+/* 左は丸いギザギザ、右はとがったギザギザ */
+.pbtn .tkt{display:flex;height:150px;background:var(--pc,#888);
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 4.5px,#000 5px) left / 9px 14px repeat-y,
+    conic-gradient(from 53.13deg at 0 50%,transparent 0 73.74deg,#000 0) right / 8px 12px repeat-y,
+    radial-gradient(circle at calc(100% - var(--stub) + 8px) 0,transparent 9px,#000 9.5px) top / calc(100% - 16px) 50% no-repeat,
+    radial-gradient(circle at calc(100% - var(--stub) + 8px) 100%,transparent 9px,#000 9.5px) bottom / calc(100% - 16px) 50% no-repeat;
+          mask:radial-gradient(circle at 0 50%,transparent 4.5px,#000 5px) left / 9px 14px repeat-y,
+    conic-gradient(from 53.13deg at 0 50%,transparent 0 73.74deg,#000 0) right / 8px 12px repeat-y,
+    radial-gradient(circle at calc(100% - var(--stub) + 8px) 0,transparent 9px,#000 9.5px) top / calc(100% - 16px) 50% no-repeat,
+    radial-gradient(circle at calc(100% - var(--stub) + 8px) 100%,transparent 9px,#000 9.5px) bottom / calc(100% - 16px) 50% no-repeat}
+.pbtn .tk{flex:1;min-width:0;display:flex;gap:10px;align-items:stretch;margin:9px 0 9px 14px;padding:7px;
+  background:var(--paper);border:2px solid var(--ink)}
+.pbtn .im{flex:0 0 auto;width:96px;height:auto;border:2px solid var(--ink);background:var(--cream) center top / cover no-repeat}
+.pbtn .emb{flex:0 0 auto;width:96px;display:flex;align-items:center;justify-content:center;background:var(--pc,#888);border:2px solid var(--ink);
+  color:var(--paper);font-family:var(--disp);font-size:2.6rem;line-height:1}
+.pbtn .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:2px 0}
+.pbtn .no{display:flex;align-items:center;gap:6px;font-family:var(--disp);font-size:.7rem;letter-spacing:.14em;color:var(--pc,#888)}
+.pbtn .no::after{content:"";flex:1;border-top:3px double var(--pc,#888)}
+.pbtn .nm{font-weight:900;font-size:1.08rem;line-height:1.3;word-break:break-all;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pbtn .settag{display:inline-block;background:var(--ink);color:var(--paper);font-size:.68rem;padding:0 5px;border-radius:2px;margin-right:4px;vertical-align:2px}
+.pbtn .stub{flex:0 0 var(--stub);width:var(--stub);position:relative;border-left:3px dashed var(--paper);margin-left:10px;padding:6px 14px 6px 4px;
+  color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.pbtn .pr{font-family:var(--disp);font-weight:400;font-size:.98rem;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.pbtn .st{font-size:.78rem;background:var(--paper);color:var(--ink);border-radius:2px;padding:0 6px}
+.pbtn .low{display:block;background:var(--warn);color:var(--ink);font-size:.72rem;padding:0 5px;border:1.5px solid var(--ink);border-radius:2px}
+.pbtn .incart{position:absolute;top:-12px;left:-8px;z-index:2;background:var(--orange);color:var(--ink);border:var(--bd);border-radius:50%;
+  min-width:36px;height:36px;padding:0 5px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:1.05rem}
+.pbtn .so{display:none}
+.pbtn:disabled{filter:none}
+.pbtn:disabled .tkt{filter:grayscale(1);opacity:.45}
+.pbtn:disabled .so{display:flex;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-10deg);z-index:3;
+  align-items:center;justify-content:center;white-space:nowrap;font-family:var(--disp);font-size:1.4rem;letter-spacing:.12em;
+  color:#b5452f;background:var(--paper);border:3px solid #b5452f;outline:1.5px solid #b5452f;outline-offset:-7px;border-radius:4px;padding:5px 14px}
+
+/* スマホ：チケットを低くして一度に見える数を増やす */
+@media all{
+  .pbtn .tkt{height:108px}
+  .pbtn .tk{margin:7px 0 7px 13px;padding:5px;gap:8px}
+  .pbtn .im,.pbtn .emb{width:66px}
+  .pbtn .emb{font-size:1.9rem}
+  .pbtn .info{gap:2px;padding:0}
+  .pbtn .nm{font-size:1rem;-webkit-line-clamp:2}
+}
+/* カート(伝票)・会計 */
+.cartcol,.payblock{background:var(--paper);border-left:var(--bd)}
+body[data-layout=l1] .payblock{border-top:var(--bd)}
+body[data-layout=l1].pbgrid .payblock{border-left:var(--bd)}
+.cart-h{background:var(--teal);color:var(--paper);border-bottom:var(--bd);letter-spacing:.1em}
+.cline{border-bottom:2px dotted var(--sub)}
+.cline .cn{font-size:.95rem}
+.cline button{background:var(--cream);border:var(--bd);border-radius:4px}
+.cline .sub{font-family:var(--disp);font-weight:400}
+.cth{border:var(--bd);border-radius:2px}
+.cart-foot{border-top:var(--bd)}
+.cart-foot .sumrow b,.sumrow.total b,.sumrow.change b,.sumrow b{font-family:var(--disp);font-weight:400}
+.sumrow.change b{color:var(--teal-dk)}
+.sumrow.change.short b{color:#b5452f}
+.cart-foot button,.mbar .mb-go,.btn-go{background:var(--orange);color:var(--ink);border:var(--bd);box-shadow:var(--sh);
+  font-weight:900;font-size:1.15rem;letter-spacing:.12em;border-radius:4px}
+.mbar .mb-info{background:var(--ink);color:var(--paper);border:2px solid var(--cream);border-radius:4px}
+.pay-head{border-bottom:var(--bd)}
+body[data-layout=l1] .pay-head{background:var(--ink);color:var(--paper)}
+body[data-layout=l1] .pay-head b{font-size:1.1rem;letter-spacing:.15em}
+body[data-layout=l1] .pay-head button{background:var(--cream);color:var(--ink);border:var(--bd);border-radius:4px}
+.pb-back{background:var(--cream);border:var(--bd);border-radius:4px}
+.methods button{background:var(--cream);border:var(--bd);border-radius:4px;white-space:nowrap;font-size:.85rem;padding:0 2px}
+.methods button.on[data-m]{color:var(--paper)}
+.quick button{background:var(--brown);color:var(--paper);border:var(--bd);border-radius:4px;box-shadow:2px 2px 0 var(--ink)}
+.quick button:first-child{background:var(--teal)}
+.keypad button{background:var(--cream);border:var(--bd);border-radius:4px;box-shadow:2px 2px 0 var(--ink);font-family:var(--disp);font-weight:400}
+.keypad button.fn{background:#ead2a2;font-family:var(--body);font-weight:900}
+.btn-clear{background:var(--cream);border:var(--bd);border-radius:4px;box-shadow:var(--sh)}
+.btn-go:disabled{background:var(--soft);color:#8c7458;border-color:#a8906c;box-shadow:none}
+.quick button:active,.keypad button:active,.btn-clear:active,.btn-go:active:not(:disabled),.cart-foot button:active:not(:disabled),
+.mbar .mb-go:active,.btn:active,.methods button:active{transform:translate(2px,2px);box-shadow:none}
+
+/* ===== 商品・集計・設定：メニュー表 ===== */
+.wrap{max-width:860px}
+.card{background:var(--card);border:var(--bd);border-radius:4px;padding:22px 22px 18px;margin-bottom:16px;
+  box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6.5px var(--ink),inset 0 0 0 9px var(--card),inset 0 0 0 10px var(--ink),4px 4px 0 var(--ink)}
+.card h2,.mbox h2{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:400;font-size:1.2rem;letter-spacing:.1em;margin:0 0 12px;color:var(--teal-dk)}
+.card h2::before,.card h2::after,.mbox h2::before,.mbox h2::after{content:"";flex:1;min-width:16px;border-top:4px double var(--ink)}
+.card .row h2{flex:1 1 100%;white-space:nowrap}
+.card .row:has(> h2){row-gap:10px}
+.card h3{font-family:var(--disp);font-weight:400}
+.btn{background:var(--teal);color:var(--paper);border:var(--bd);box-shadow:2px 2px 0 var(--ink);border-radius:4px}
+.btn.sub{background:var(--paper);color:var(--ink)}
+.btn.danger{background:#b5452f;color:var(--paper)}
+label.f{color:var(--ink);font-weight:700}
+label.f input,label.f select{background:var(--paper);border:var(--bd);border-radius:4px;font-weight:700}
+.hint{margin:4px 0 8px;padding:8px 12px;font-size:.88rem;line-height:1.6;background:var(--paper);border:2px dashed var(--ink);border-radius:2px}
+.note{color:var(--sub)}
+.empty{color:var(--sub)}
+
+/* 商品一覧：品名 …… 値段 */
+.plist .pi{border-bottom:none;padding:9px 0;flex-wrap:wrap}
+.plist .pinfo{flex:1 1 170px}
+.plist .pact{display:flex;gap:6px;margin-left:auto}
+.plist .mrow{display:flex;align-items:baseline;gap:6px}
+.plist .mrow b{word-break:break-all;font-weight:900}
+.plist .mrow .ld{flex:1;min-width:20px;border-bottom:3px dotted var(--ink);transform:translateY(-4px)}
+.plist .mrow .mp{font-family:var(--disp);font-weight:400;white-space:nowrap}
+.plist .pinfo small{display:block;color:var(--sub);font-size:.8rem}
+.plist .sw{border:var(--bd);border-radius:50%;width:16px;height:16px;align-self:center;flex:0 0 auto}
+.plist .pth{border:var(--bd);border-radius:2px}
+.plist .ord button{background:var(--paper);border:2px solid var(--ink);border-radius:3px}
+
+/* 集計 */
+.kpi{background:var(--card);border:var(--bd);border-radius:4px;box-shadow:inset 0 0 0 4px var(--kb,var(--card)),inset 0 0 0 5px var(--ink),4px 4px 0 var(--ink);padding:14px}
+.kpi span{color:var(--sub);margin-bottom:4px}
+.kpi b{font-family:var(--disp);font-weight:400}
+.kpi.k-cash{--kb:#cfe0dc;background:var(--kb);border-top:var(--bd)}
+.kpi.k-cl{--kb:#e3d3c2;background:var(--kb);border-top:var(--bd)}
+.kpi.k-free{--kb:#f1d6bd;background:var(--kb);border-top:var(--bd)}
+th{color:var(--sub);border-bottom:4px double var(--ink)}
+td{border-bottom:2px dotted var(--sub)}
+td.r{font-family:var(--disp);font-weight:400}
+.hist .h{border-bottom:2px dotted var(--sub)}
+.hist .hm b{font-family:var(--disp);font-weight:400}
+.tag{border:var(--bd);border-radius:2px;padding:1px 7px;color:var(--paper)}
+.diff{border:var(--bd);border-radius:4px;font-family:var(--disp);font-weight:400}
+.diff.ok{background:#cfe0dc;color:var(--teal-dk)}.diff.ng{background:#f1d0c2;color:#b5452f}
+
+/* モーダル・完了画面・お知らせ */
+.modal{background:rgba(74,46,34,.6)}
+.mbox{background:var(--card);border:var(--bd);border-radius:4px;padding:22px;
+  box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6.5px var(--ink),6px 6px 0 var(--ink)}
+.colors button{border:var(--bd)}
+.colors button.on{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
+.seg button{background:var(--paper);border:var(--bd);border-radius:4px}
+.seg button.on{background:var(--teal);color:var(--paper)}
+.comp{border-bottom:2px dotted var(--sub)}
+.comp input{background:var(--paper);border:var(--bd);border-radius:4px}
+.fimg{background:var(--paper);border:var(--bd);border-radius:2px}
+.done{background:var(--teal);color:var(--cream)}
+.done::before{content:"";position:absolute;inset:14px;border:3px solid var(--cream);outline:1.5px solid var(--cream);outline-offset:-9px;border-radius:4px;pointer-events:none}
+.done .dl{font-weight:900;font-size:1.4rem;letter-spacing:.3em;opacity:1}
+.done .dv{font-family:var(--disp);font-weight:400;font-size:4.6rem}
+.done .dsub{opacity:.95}
+.done button{background:var(--orange);color:var(--ink);border:var(--bd);box-shadow:4px 4px 0 var(--ink);border-radius:4px;font-weight:900;letter-spacing:.1em;font-size:1.15rem}
+.toast{background:var(--ink);color:var(--cream);border:2px solid var(--cream);border-radius:4px}
+.updbar{background:var(--orange);color:var(--ink);border:var(--bd);box-shadow:var(--sh);border-radius:4px}
+.updbar button{background:var(--ink);color:var(--paper);border:var(--bd);border-radius:4px}
 </style>
 </head>
 <body>
@@ -321,11 +492,11 @@ td.r,th.r{text-align:right}
             <button class="btn sub" onclick="editProduct(null,'set')">＋ セット</button>
           </div>
         </div>
-        <p class="note" style="margin:8px 0 0;padding:8px 10px;background:#f3f4f7;border-radius:8px">💡 <b>似た商品は「複製」が便利です。</b>元にする商品の「編集」→ 左下の「複製」を押すと、同じ内容(価格・在庫・色・画像)が入った状態で登録できます。商品名や画像だけ変えて保存してください。</p>
+        <p class="hint">同じような商品は、元の商品の「編集」→「複製」でコピーしてから、名前や画像を変えて登録できます。</p>
         <div class="plist" id="plist"></div>
       </div>
-      <p class="note">      ・在庫が0になると「SOLD OUT」で押せなくなり、残り3個以下で黄色の「残りわずか」が付きます。<br>
-      ・セットは在庫を持たず、中身の商品の在庫から自動で減ります。中身が1つでも足りなければSOLD OUTになります。</p>
+      <p class="note">      ・在庫が0になると「売切」で押せなくなり、残り3個以下で黄色の「わずか」が付きます。<br>
+      ・セットは在庫を持たず、中身の商品の在庫から自動で減ります。中身が1つでも足りなければ売切になります。</p>
     </div>
   </section>
 
@@ -396,10 +567,10 @@ td.r,th.r{text-align:right}
 </main>
 
 <nav>
-  <button class="on" data-tab="reg" onclick="showTab('reg')"><span class="ic">🧾</span>レジ</button>
-  <button data-tab="prod" onclick="showTab('prod')"><span class="ic">📦</span>商品</button>
-  <button data-tab="sum" onclick="showTab('sum')"><span class="ic">📊</span>集計</button>
-  <button data-tab="set" onclick="showTab('set')"><span class="ic">⚙</span>設定</button>
+  <button class="on" data-tab="reg" onclick="showTab('reg')"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16v20l-2.67-1.6L14.67 22 12 20.4 9.33 22l-2.66-1.6L4 22zM7.5 6.5h9v2h-9zm0 4h9v2h-9zm0 4h5.5v2H7.5z"/></svg></span>レジ</button>
+  <button data-tab="prod" onclick="showTab('prod')"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 2h13a2 2 0 0 1 2 2v18H7.5A3.5 3.5 0 0 1 4 18.5V3a1 1 0 0 1 1-1zm2.5 15.5a1 1 0 0 0 0 2H18v-2zM8.5 5.5v4h8v-4z"/></svg></span>商品</button>
+  <button data-tab="sum" onclick="showTab('sum')"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20v2.5H2zM4 12h4v7H4zm6-8h4v15h-4zm6 5h4v10h-4z"/></svg></span>集計</button>
+  <button data-tab="set" onclick="showTab('set')"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10 1h4l.6 3.1 1.9.8 2.6-1.8 2.8 2.8-1.8 2.6.8 1.9L23 10v4l-3.1.6-.8 1.9 1.8 2.6-2.8 2.8-2.6-1.8-1.9.8L14 23h-4l-.6-3.1-1.9-.8-2.6 1.8-2.8-2.8 1.8-2.6-.8-1.9L1 14v-4l3.1-.6.8-1.9-1.8-2.6 2.8-2.8 2.6 1.8 1.9-.8zm2 7.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg></span>設定</button>
 </nav>
 
 <!-- 商品編集モーダル -->
@@ -421,7 +592,7 @@ td.r,th.r{text-align:right}
 <script>
 'use strict';
 const KEY = 'comike_register_v1';
-const COLORS = ['#e8553e','#f08c2e','#e0b100','#1f9d6a','#18a3a3','#2f6fd6','#5b4fd1','#b04fc0','#d94f8a','#6b7385'];
+const COLORS = ['#3a8a90','#e8922c','#6b4a35','#2b6a6f','#d9a521','#b5603a','#7d8a4a','#34556b','#8a5a6c','#4d4d4d'];
 const LOW = 3;
 
 /* ---------- 保存 ---------- */
@@ -505,21 +676,26 @@ function renderGrid(){
     return;
   }
   const u = usage(cart);
-  g.innerHTML = S.products.map(p => {
+  g.innerHTML = S.products.map((p,i) => {
     const real = remaining(p);          // 実在庫
     const left = remaining(p, u);       // カート分差引
     const inCart = cart[p.id] || 0;
     const sold = real === 0;
     const low = !sold && real <= LOW;
     return `<button class="pbtn" style="--pc:${p.color}" ${left===0?'disabled':''} onclick="addCart('${p.id}')">
-      ${p.img?`<span class="im" style="background-image:url('${p.img}')"></span>`:''}
-      <span class="info">
-        <span class="nm">${p.type==='set'?'<span class="settag">SET</span>':''}${esc(p.name)}</span>
-        <span><span class="pr num" style="display:block">${yen(p.price)}</span>
-        <span class="st num" style="display:block">残り ${real}${low?'<span class="low">残りわずか</span>':''}</span></span>
+      <span class="tkt"><span class="tk">
+        ${p.img?`<span class="im" style="background-image:url('${p.img}')"></span>`:`<span class="emb">${esc([...p.name.trim()][0]||'?')}</span>`}
+        <span class="info">
+          <span class="no num">No.${String(i+1).padStart(2,'0')}</span>
+          <span class="nm">${p.type==='set'?'<span class="settag">SET</span>':''}${esc(p.name)}</span>
+        </span>
       </span>
+      <span class="stub">
+        <span class="pr num">${yen(p.price)}</span>
+        <span class="st num">残り ${real}</span>${low?'<span class="low">わずか</span>':''}
+      </span></span>
       ${inCart?`<span class="incart num">${inCart}</span>`:''}
-      <span class="so">${sold?'SOLD OUT':'在庫上限'}</span>
+      <span class="so">${sold?'売切':'在庫上限'}</span>
     </button>`;
   }).join('');
 }
@@ -647,14 +823,13 @@ function renderProducts(){
   l.innerHTML = S.products.map((p,i) => {
     const info = p.type === 'set'
       ? 'セット：' + compsOf(p).map(c => esc(prod(c.id).name) + '×' + c.qty).join('、') + `　(作れる数 ${remaining(p)})`
-      : `在庫 ${p.stock}` + (p.stock===0?'　SOLD OUT':p.stock<=LOW?'　残りわずか':'');
+      : `在庫 ${p.stock}` + (p.stock===0?'　売切':p.stock<=LOW?'　残りわずか':'');
     return `<div class="pi">
       <div class="ord"><button onclick="moveP(${i},-1)" ${i===0?'disabled':''}>▲</button><button onclick="moveP(${i},1)" ${i===S.products.length-1?'disabled':''}>▼</button></div>
       <div class="sw" style="--pc:${p.color}"></div>
       ${p.img?`<img class="pth" src="${p.img}" alt="">`:''}
-      <div class="pinfo"><b>${esc(p.name)}　<span class="num">${yen(p.price)}</span></b><small class="num">${info}</small></div>
-      ${p.type==='single'?`<button class="btn sub sm" onclick="restock('${p.id}')">補充</button>`:''}
-      <button class="btn sm" onclick="editProduct('${p.id}')">編集</button>
+      <div class="pinfo"><div class="mrow"><b>${esc(p.name)}</b><span class="ld"></span><span class="mp num">${yen(p.price)}</span></div><small class="num">${info}</small></div>
+      <div class="pact">${p.type==='single'?`<button class="btn sub sm" onclick="restock('${p.id}')">補充</button>`:''}<button class="btn sm" onclick="editProduct('${p.id}')">編集</button></div>
     </div>`;
   }).join('');
 }
@@ -961,7 +1136,7 @@ layout();
 renderAll();
 
 /* ---------- オフライン化 ---------- */
-const APP_VERSION = 'v1.4.0';   // sw.js の VERSION と同じ値にそろえる
+const APP_VERSION = 'v1.5.0';   // sw.js の VERSION と同じ値にそろえる
 if(location.protocol.startsWith('http') && 'serviceWorker' in navigator){
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg => {
